@@ -35,7 +35,7 @@ Here are your past reflections on mistakes:
 
 Here is the debate:
 Debate History:
-{history}"""
+{history}。请用中文撰写所有内容。"""
         response = llm.invoke(prompt)
 
         new_investment_debate_state = {

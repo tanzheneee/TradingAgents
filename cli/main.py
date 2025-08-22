@@ -25,7 +25,7 @@ from tradingagents.default_config import DEFAULT_CONFIG
 from cli.models import AnalystType
 from cli.utils import *
 
-console = Console()
+console = Console(record=True)
 
 app = typer.Typer(
     name="TradingAgents",
@@ -1099,7 +1099,11 @@ def run_analysis():
         # Display the complete final report
         display_complete_report(final_state)
 
-        update_display(layout)
+        # 转为 html
+        prefix = selections["ticker"] + '_' + selections["analysis_date"] + '_'
+        console.save_html(report_dir / (prefix + "final_report.html"))
+
+        # update_display(layout)
 
 
 @app.command()
